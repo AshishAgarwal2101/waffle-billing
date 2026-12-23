@@ -1,0 +1,24 @@
+# --- Sales Logs & Runtime State ---
+orders_log.xlsx
+local_cash_memos.xlsx
+local_bill_counter.json
+~$*.xlsx
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# --- OS & Editor Files ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# --- Optional: Uncomment if your Git repo is PUBLIC ---
+# (Keeps your shop phone number, address, and FSSAI private)
+# config.json

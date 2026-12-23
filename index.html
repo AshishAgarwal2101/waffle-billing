@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waffle Castle — Quick POS</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 540px; margin: 24px auto; padding: 0 16px; background: #f4f5f7; color: #222; }
+    .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    h2 { margin-top: 0; font-size: 20px; }
+    .mode-bar { display: flex; gap: 8px; margin-bottom: 16px; background: #eef2f6; padding: 6px; border-radius: 8px; }
+    .mode-btn { flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: 700; font-size: 13px; cursor: pointer; background: transparent; color: #555; }
+    .mode-btn.active-local { background: #1d4e89; color: #fff; }
+    .mode-btn.active-petpooja { background: #d9534f; color: #fff; }
+    .section { background: #fafafa; border: 1px solid #e6e6e6; border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+    .section-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: #666; font-weight: 700; margin: 0 0 10px; }
+    label { display: block; font-weight: 600; margin: 10px 0 5px; font-size: 14px; }
+    .req { color: #d9534f; }
+    select, input[type="number"], input[type="text"], input[type="tel"] {
+      width: 100%; padding: 10px; font-size: 15px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; background: #fff;
+    }
+    .row { display: flex; gap: 10px; align-items: flex-end; }
+    .row > div { flex: 1; }
+    .add-btn { padding: 11px 18px; background: #2c5f2d; color: #fff; border: none; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 15px; }
+    .remove-btn { background: none; border: none; color: #d9534f; font-weight: 700; cursor: pointer; font-size: 16px; margin-left: 8px; }
+    .checks { display: flex; flex-direction: column; gap: 10px; background: #fff8e6; padding: 12px; border-radius: 8px; margin-bottom: 14px; }
+    .checks label { display: flex; align-items: center; gap: 8px; margin: 0; cursor: pointer; font-weight: 600; }
+    .bill-box { background: #f0f7f1; border: 1px solid #cde3d0; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+    .bill-line { display: flex; justify-content: space-between; font-size: 14px; color: #444; margin-bottom: 4px; }
+    .bill-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; color: #1b4332; border-top: 1px solid #cde3d0; padding-top: 8px; margin-top: 6px; }
+    .submit-btn { width: 100%; padding: 14px; background: #1d4e89; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .submit-btn.petpooja-mode { background: #d9534f; }
+    .submit-btn:disabled { background: #ccc; cursor: not-allowed; }
+    .clear-btn { width: 100%; padding: 10px; background: #eee; border: none; border-radius: 8px; margin-top: 8px; cursor: pointer; }
+    .hidden { display: none; }
+    .success-box { text-align: center; padding: 12px 0; }
+    .success-badge { display: inline-block; background: #e6f4ea; color: #1e7e34; font-weight: 700; padding: 6px 14px; border-radius: 20px; font-size: 14px; margin-bottom: 10px; }
+    .order-id { font-size: 22px; font-weight: 800; color: #222; margin: 6px 0 14px; }
+    .receipt-details { text-align: left; background: #fafafa; border: 1px solid #e6e6e6; border-radius: 8px; padding: 14px; margin-bottom: 16px; font-size: 14px; line-height: 1.6; }
+    .warning-text { color: #b45309; background: #fef3c7; padding: 10px; border-radius: 6px; font-size: 13px; margin-bottom: 14px; text-align: left; }
+    .new-order-btn { width: 100%; padding: 15px; background: #1d4e89; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .reprint-btn { width: 100%; padding: 12px; background: #2c5f2d; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 999; }
+    .modal-overlay.hidden { display: none; }
+    .modal-box { background: #fff; padding: 24px; border-radius: 12px; width: 90%; max-width: 360px; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .pay-options { display: flex; gap: 12px; margin: 18px 0; }
+    .pay-btn { flex: 1; padding: 16px; font-size: 16px; font-weight: 700; border: 2px solid #ccc; border-radius: 8px; background: #fff; cursor: pointer; }
+    .pay-btn.cash { border-color: #2c5f2d; color: #2c5f2d; }
+    .pay-btn.cash:hover { background: #e6f4ea; }
+    .pay-btn.upi { border-color: #1d4e89; color: #1d4e89; }
+    .pay-btn.upi:hover { background: #e8f0fe; }
+
+    #thermalReceipt { display: none; }
+
+    @media print {
+      @page { margin: 0; }
+      body { margin: 0; padding: 0; background: #fff; max-width: none; }
+      .card, .modal-overlay { display: none !important; }
+      #thermalReceipt {
+        display: block !important;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 12px;
+        line-height: 1.35;
+        color: #000;
+        padding: 4mm 2mm;
+      }
+      .r-center { text-align: center; }
+      .r-bold { font-weight: 700; }
+      .r-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+      .r-divider { border-top: 1px dashed #000; margin: 6px 0; }
+      .r-row { display: flex; justify-content: space-between; gap: 6px; }
+      .r-total { font-size: 14px; font-weight: 700; }
+      .page-break { page-break-after: always; break-after: page; margin: 10px 0; border-top: 1px dotted #000; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ORDER FORM VIEW -->
+  <div class="card" id="orderFormView">
+    <h2 id="appHeading">Waffle Castle — Quick Billing</h2>
+
+    <div class="mode-bar">
+      <button class="mode-btn active-local" id="btnModeLocal" onclick="setBillingMode('local')">🧾 Local Cash Memo</button>
+      <button class="mode-btn" id="btnModePetpooja" onclick="setBillingMode('petpooja')">💻 Petpooja POS</button>
+    </div>
+
+    <div class="section">
+      <div class="section-title">1. Customer Details</div>
+      <div class="row">
+        <div>
+          <label for="custName" style="margin-top:0;">Customer Name <span class="req">*</span></label>
+          <input type="text" id="custName" placeholder="e.g., Rahul" required />
+        </div>
+        <div>
+          <label for="custPhone" style="margin-top:0;">Phone (Optional)</label>
+          <input type="tel" id="custPhone" placeholder="10-digit number" maxlength="10" />
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Add Items</div>
+      <label for="categorySelect" style="margin-top:0;">Category</label>
+      <select id="categorySelect" onchange="populateProducts()"></select>
+
+      <label for="productSelect">Product</label>
+      <select id="productSelect" onchange="toggleSpreadDropdown()"></select>
+
+      <div id="spreadContainer" class="hidden">
+        <label for="spreadSelect">Select Spread</label>
+        <select id="spreadSelect">
+          <option value="Milk Chocolate">Milk Chocolate</option>
+          <option value="Dark Chocolate">Dark Chocolate</option>
+        </select>
+      </div>
+
+      <div class="row" style="margin-top: 10px;">
+        <div>
+          <label for="qtyInput" style="margin-top:0;">Qty</label>
+          <input type="number" id="qtyInput" value="1" min="1" max="20" />
+        </div>
+        <button class="add-btn" onclick="addItem()">+ Add Item</button>
+      </div>
+
+      <div id="cartList" style="margin-top: 14px;"></div>
+    </div>
+
+    <div class="checks">
+      <label><input type="checkbox" id="takeoutCheck" onchange="renderCart()" /> Add Takeout Boxes (Waffles Only)</label>
+      <label><input type="checkbox" id="carryBagCheck" onchange="renderCart()" /> Add Carry Bag</label>
+    </div>
+
+    <div class="bill-box">
+      <div class="bill-line">
+        <span>Items Subtotal</span>
+        <span id="itemsSubtotal">₹0</span>
+      </div>
+      <div class="bill-line">
+        <span id="pkgLabel">Packaging</span>
+        <span id="pkgTotal">₹0</span>
+      </div>
+      <div class="bill-total">
+        <span>Bill Total</span>
+        <span id="grandTotal">₹0</span>
+      </div>
+    </div>
+
+    <button class="submit-btn" id="submitBtn" onclick="openPaymentModal()">Print Local Cash Memo</button>
+    <button class="clear-btn" onclick="resetForm()">Clear Form</button>
+  </div>
+
+  <!-- ORDER RECEIVED CONFIRMATION VIEW -->
+  <div class="card hidden" id="orderSuccessView">
+    <div class="success-box">
+      <div class="success-badge" id="confirmBadge">✓ Cash Memo Saved</div>
+      <div class="order-id" id="confirmOrderId"></div>
+      <div id="confirmWarning" class="warning-text hidden"></div>
+      <div class="receipt-details" id="confirmDetails"></div>
+      <button class="reprint-btn hidden" id="reprintBtn" onclick="window.print()">🖨️ Reprint Both Copies</button>
+      <button class="new-order-btn" onclick="startNewOrder()">+ New Order</button>
+    </div>
+  </div>
+
+  <!-- CASH / UPI PAYMENT POPUP -->
+  <div class="modal-overlay hidden" id="paymentModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 6px;">Select Payment Mode</h3>
+      <div style="font-size:20px; font-weight:800; color:#1b4332;" id="modalTotal">₹0</div>
+      <div class="pay-options">
+        <button class="pay-btn cash" onclick="confirmAndPush('Cash')">💵 Cash</button>
+        <button class="pay-btn upi" onclick="confirmAndPush('UPI')">📱 UPI</button>
+      </div>
+      <button class="clear-btn" onclick="closePaymentModal()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- HIDDEN THERMAL RECEIPT -->
+  <div id="thermalReceipt"></div>
+
+  <script>
+    let SHOP_CONFIG = {};
+    let PACKAGING_PRICES = {};
+    let MENU_DATA = {};
+    let cart = [];
+    let billingMode = "local";
+
+    function setBillingMode(mode) {
+      billingMode = mode;
+      const btnLocal = document.getElementById("btnModeLocal");
+      const btnPetpooja = document.getElementById("btnModePetpooja");
+      const submitBtn = document.getElementById("submitBtn");
+
+      if (mode === "local") {
+        btnLocal.className = "mode-btn active-local";
+        btnPetpooja.className = "mode-btn";
+        submitBtn.className = "submit-btn";
+        submitBtn.innerText = "Print Local Cash Memo";
+      } else {
+        btnLocal.className = "mode-btn";
+        btnPetpooja.className = "mode-btn active-petpooja";
+        submitBtn.className = "submit-btn petpooja-mode";
+        submitBtn.innerText = "Send to Petpooja & Generate Bill";
+      }
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("/config");
+        if (!res.ok) throw new Error("Could not load config.json");
+        const cfg = await res.json();
+
+        SHOP_CONFIG = cfg.shop_details;
+        PACKAGING_PRICES = cfg.packaging_prices;
+        MENU_DATA = cfg.menu;
+
+        document.getElementById("appHeading").innerText = `${SHOP_CONFIG.name} — Quick Billing`;
+        const printWidth = SHOP_CONFIG.paper_width_mm === 58 ? "52mm" : "72mm";
+        document.getElementById("thermalReceipt").style.width = printWidth;
+
+        const catSelect = document.getElementById("categorySelect");
+        catSelect.innerHTML = Object.keys(MENU_DATA)
+          .map(cat => `<option value="${cat}">${cat}</option>`)
+          .join("");
+
+        populateProducts();
+        renderCart();
+        setBillingMode("local");
+      } catch (err) {
+        alert("Startup Error: Make sure main.py is running and config.json is valid JSON.");
+      }
+    }
+
+    function populateProducts() {
+      const cat = document.getElementById("categorySelect").value;
+      const prodSelect = document.getElementById("productSelect");
+      prodSelect.innerHTML = MENU_DATA[cat].items
+        .map((item, idx) => `<option value="${idx}">${item.name} — ₹${item.price}</option>`)
+        .join("");
+      toggleSpreadDropdown();
+    }
+
+    function toggleSpreadDropdown() {
+      const cat = document.getElementById("categorySelect").value;
+      const prodIdx = parseInt(document.getElementById("productSelect").value, 10);
+      const itemObj = MENU_DATA[cat].items[prodIdx];
+      document.getElementById("spreadContainer").classList.toggle("hidden", !(itemObj && itemObj.hasSpread));
+    }
+
+    function addItem() {
+      const cat = document.getElementById("categorySelect").value;
+      const prodIdx = parseInt(document.getElementById("productSelect").value, 10);
+      const itemObj = MENU_DATA[cat].items[prodIdx];
+      const qty = parseInt(document.getElementById("qtyInput").value, 10) || 1;
+      const is_waffle = MENU_DATA[cat].isWaffle;
+      const spread = itemObj.hasSpread ? document.getElementById("spreadSelect").value : null;
+
+      const existing = cart.find(i => i.name === itemObj.name && i.spread === spread);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ name: itemObj.name, price: itemObj.price, qty, is_waffle, spread });
+      }
+
+      document.getElementById("qtyInput").value = 1;
+      renderCart();
+    }
+
+    function removeItem(idx) {
+      cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function calculateTotals() {
+      const itemsSubtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const isTakeout = document.getElementById("takeoutCheck").checked;
+      const addBag = document.getElementById("carryBagCheck").checked;
+
+      let pkgTotal = 0;
+      let pkgParts = [];
+      let pkgLines = [];
+
+      if (isTakeout) {
+        const waffles = cart.filter(i => i.is_waffle).reduce((s, i) => s + i.qty, 0);
+        const dbl = Math.floor(waffles / 2);
+        const sgl = waffles % 2;
+
+        if (dbl) {
+          const amt = dbl * PACKAGING_PRICES.doubleWaffleBox;
+          pkgTotal += amt;
+          pkgParts.push(`${dbl} Double Box`);
+          pkgLines.push({ name: "Double Waffle Box", qty: dbl, amount: amt });
+        }
+        if (sgl) {
+          const amt = sgl * PACKAGING_PRICES.singleWaffleBox;
+          pkgTotal += amt;
+          pkgParts.push(`${sgl} Single Box`);
+          pkgLines.push({ name: "Single Waffle Box", qty: sgl, amount: amt });
+        }
+      }
+
+      if (addBag) {
+        pkgTotal += PACKAGING_PRICES.carryBag;
+        pkgParts.push("1 Carry Bag");
+        pkgLines.push({ name: "Carry Bag", qty: 1, amount: PACKAGING_PRICES.carryBag });
+      }
+
+      return {
+        itemsSubtotal,
+        pkgTotal,
+        pkgLines,
+        grandTotal: itemsSubtotal + pkgTotal,
+        pkgText: pkgParts.length ? `Packaging (${pkgParts.join(", ")})` : "Packaging"
+      };
+    }
+
+    function renderCart() {
+      const list = document.getElementById("cartList");
+      if (!cart.length) {
+        list.innerHTML = `<p style="color:#888; font-size:14px; margin:0;">No items added yet.</p>`;
+      } else {
+        list.innerHTML = cart.map((item, idx) => `
+          <div class="cart-item">
+            <span><strong>${item.qty} ×</strong> ${item.name}${item.spread ? ` <em>(${item.spread})</em>` : ""}</span>
+            <span>
+              ₹${item.price * item.qty}
+              <button class="remove-btn" onclick="removeItem(${idx})">✕</button>
+            </span>
+          </div>
+        `).join("");
+      }
+
+      const totals = calculateTotals();
+      document.getElementById("itemsSubtotal").innerText = `₹${totals.itemsSubtotal}`;
+      document.getElementById("pkgLabel").innerText = totals.pkgText;
+      document.getElementById("pkgTotal").innerText = `₹${totals.pkgTotal}`;
+      document.getElementById("grandTotal").innerText = `₹${totals.grandTotal}`;
+    }
+
+    function resetForm() {
+      cart = [];
+      document.getElementById("custName").value = "";
+      document.getElementById("custPhone").value = "";
+      document.getElementById("takeoutCheck").checked = false;
+      document.getElementById("carryBagCheck").checked = false;
+      document.getElementById("qtyInput").value = 1;
+      renderCart();
+      document.getElementById("custName").focus();
+    }
+
+    function startNewOrder() {
+      document.getElementById("orderSuccessView").classList.add("hidden");
+      document.getElementById("orderFormView").classList.remove("hidden");
+      resetForm();
+    }
+
+    function openPaymentModal() {
+      const customer_name = document.getElementById("custName").value.trim();
+      if (!customer_name) {
+        alert("Please enter the customer's name.");
+        document.getElementById("custName").focus();
+        return;
+      }
+      if (!cart.length) return alert("Add at least one item first.");
+
+      const totals = calculateTotals();
+      document.getElementById("modalTotal").innerText = `₹${totals.grandTotal}`;
+      document.getElementById("paymentModal").classList.remove("hidden");
+    }
+
+    function closePaymentModal() {
+      document.getElementById("paymentModal").classList.add("hidden");
+    }
+
+    function buildThermalReceipt(data, totals) {
+      const custItemRows = cart.map(i => `
+        <div class="r-row">
+          <span>${i.qty}x ${i.name}${i.spread ? ` (${i.spread})` : ""}</span>
+          <span>₹${(i.price * i.qty).toFixed(0)}</span>
+        </div>
+      `).join("");
+
+      const custPkgRows = totals.pkgLines.map(p => `
+        <div class="r-row">
+          <span>${p.qty}x ${p.name}</span>
+          <span>₹${p.amount.toFixed(0)}</span>
+        </div>
+      `).join("");
+
+      const storeItemRows = cart.map(i => `
+        <div><strong>${i.qty}x</strong> ${i.name}${i.spread ? ` (${i.spread})` : ""}</div>
+      `).join("");
+
+      const storePkgRows = totals.pkgLines.map(p => `
+        <div><strong>${p.qty}x</strong> ${p.name}</div>
+      `).join("");
+
+      const orderType = document.getElementById("takeoutCheck").checked ? "TAKEOUT" : "DINE-IN";
+
+      document.getElementById("thermalReceipt").innerHTML = `
+        <!-- COPY 1: CUSTOMER COPY -->
+        <div class="r-center">
+          <div class="r-title">${SHOP_CONFIG.name}</div>
+          <div>${SHOP_CONFIG.address_line_1}</div>
+          <div>${SHOP_CONFIG.address_line_2}</div>
+          <div>Ph: ${SHOP_CONFIG.phone}</div>
+          <div>FSSAI Reg: ${SHOP_CONFIG.fssai_number}</div>
+        </div>
+        <div class="r-divider"></div>
+        <div class="r-center r-bold">CASH MEMO — CUSTOMER COPY</div>
+        <div class="r-divider"></div>
+        <div class="r-row"><span>Bill No: ${data.order_id}</span><span>${data.timestamp}</span></div>
+        <div>Cust: ${data.customer_name}${data.customer_phone ? ` (${data.customer_phone})` : ""}</div>
+        <div class="r-divider"></div>
+        <div class="r-row r-bold"><span>Item</span><span>Amt</span></div>
+        <div class="r-divider"></div>
+        ${custItemRows}
+        ${custPkgRows}
+        <div class="r-divider"></div>
+        <div class="r-row r-total">
+          <span>GRAND TOTAL</span>
+          <span>₹${totals.grandTotal.toFixed(2)}</span>
+        </div>
+        <div class="r-row">
+          <span>Paid via</span>
+          <span>${data.payment_mode}</span>
+        </div>
+        <div class="r-divider"></div>
+        <div class="r-center">Thank you! Visit again.</div>
+
+        <!-- CUT / PAGE BREAK -->
+        <div class="page-break"></div>
+
+        <!-- COPY 2: STORE COPY -->
+        <div class="r-center r-bold" style="font-size:14px;">STORE COPY (${orderType})</div>
+        <div class="r-divider"></div>
+        <div class="r-row"><span>Bill: ${data.order_id}</span><span>${data.timestamp}</span></div>
+        <div>Cust: ${data.customer_name}</div>
+        <div class="r-divider"></div>
+        <div class="r-bold">ITEMS:</div>
+        ${storeItemRows}
+        ${storePkgRows ? `<div class="r-divider"></div><div class="r-bold">PACKAGING:</div>${storePkgRows}` : ""}
+        <div class="r-divider"></div>
+      `;
+    }
+
+    async function confirmAndPush(paymentMode) {
+      closePaymentModal();
+
+      const customer_name = document.getElementById("custName").value.trim();
+      const customer_phone = document.getElementById("custPhone").value.trim();
+      const totals = calculateTotals();
+      const btn = document.getElementById("submitBtn");
+      const endpoint = billingMode === "local" ? "/local-bill" : "/push-order";
+
+      btn.disabled = true;
+      btn.innerText = billingMode === "local" ? "Generating Cash Memo..." : "Sending to Petpooja...";
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            customer_name,
+            customer_phone,
+            payment_mode: paymentMode,
+            items: cart,
+            is_takeout: document.getElementById("takeoutCheck").checked,
+            add_carry_bag: document.getElementById("carryBagCheck").checked,
+            total_amount: totals.grandTotal
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          alert("Server Error: " + (data.detail || "Failed to process order"));
+          return;
+        }
+
+        document.getElementById("confirmBadge").innerText =
+          billingMode === "local" ? "✓ Local Cash Memo Saved" : "✓ Order Received & Sent to Petpooja";
+        document.getElementById("confirmOrderId").innerText = data.order_id;
+
+        const warnEl = document.getElementById("confirmWarning");
+        if (data.excel_warning) {
+          warnEl.innerText = data.excel_warning;
+          warnEl.classList.remove("hidden");
+        } else {
+          warnEl.classList.add("hidden");
+        }
+
+        const itemLines = cart.map(i =>
+          `${i.qty} × ${i.name}${i.spread ? ` (${i.spread})` : ""} (₹${i.price * i.qty})`
+        ).join("<br>");
+
+        document.getElementById("confirmDetails").innerHTML = `
+          <strong>Customer:</strong> ${data.customer_name}${customer_phone ? ` (${customer_phone})` : ""}<br>
+          <strong>Payment:</strong> ${data.payment_mode}<br>
+          <strong>Items:</strong><br>${itemLines}<br>
+          <strong>Packaging:</strong> ${data.packaging}<br>
+          <strong>Total:</strong> ₹${data.total_amount}
+        `;
+
+        const reprintBtn = document.getElementById("reprintBtn");
+        if (billingMode === "local") {
+          buildThermalReceipt(data, totals);
+          reprintBtn.classList.remove("hidden");
+        } else {
+          reprintBtn.classList.add("hidden");
+        }
+
+        document.getElementById("orderFormView").classList.add("hidden");
+        document.getElementById("orderSuccessView").classList.remove("hidden");
+
+        if (billingMode === "local") {
+          setTimeout(() => window.print(), 150);
+        }
+      } catch (err) {
+        alert("Connection Error: Make sure the Python server is running.");
+      } finally {
+        btn.disabled = false;
+        setBillingMode(billingMode);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

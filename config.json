@@ -1,0 +1,149 @@
+{
+  "shop_details": {
+    "name": "WAFFLE CASTLE",
+    "address_line_1": "No. 23, Parbati Shp Ar, GT Rd",
+    "address_line_2": "Asansol, West Bengal - 713301",
+    "phone": "+91 8250307306",
+    "fssai_number": "5834085",
+    "paper_width_mm": 80
+  },
+  "packaging_prices": {
+    "doubleWaffleBox": 20,
+    "singleWaffleBox": 10,
+    "carryBag": 10
+  },
+  "menu": {
+    "Signature Waffles": {
+      "isWaffle": true,
+      "items": [
+        { "name": "Honey Butter Waffle", "price": 89 },
+        { "name": "Buttery Maple Bliss Waffle", "price": 99 },
+        { "name": "Blueberry Cream Cheese Waffle", "price": 119 },
+        { "name": "Strawberry Cream Cheese Waffle", "price": 119 },
+        { "name": "Belgian Chocolate Waffle", "price": 129, "hasSpread": true },
+        { "name": "Coffee Mocha Crisps Waffle", "price": 129 },
+        { "name": "Rainbow Gems Crunch Waffle", "price": 149, "hasSpread": true },
+        { "name": "Red and White Choco Waffle", "price": 149 },
+        { "name": "Red Velvet Waffle", "price": 149 },
+        { "name": "Black & White Delight Waffle", "price": 149 },
+        { "name": "Chocolate Overload Waffle", "price": 149, "hasSpread": true },
+        { "name": "Ocean Cookie Crunch Waffle", "price": 159 },
+        { "name": "Triple Treat Choco Waffle", "price": 159 },
+        { "name": "Hazelnut Heaven Nutella Waffle", "price": 159 },
+        { "name": "Kit Kat Choco Waffle", "price": 179, "hasSpread": true },
+        { "name": "Biscoff Royal Waffle", "price": 179 },
+        { "name": "Walnut Wonder Waffle", "price": 179, "hasSpread": true },
+        { "name": "Royal Kunafa Crunch Waffle", "price": 189 },
+        { "name": "Brownie Bliss with Almonds Waffle", "price": 189, "hasSpread": true }
+      ]
+    },
+    "Long Waffle Sticks": {
+      "isWaffle": false,
+      "items": [
+        { "name": "Belgian Chocolate LWS", "price": 109, "hasSpread": true },
+        { "name": "Coffee Mocha Crisps LWS", "price": 109 },
+        { "name": "Red and White Choco LWS", "price": 129 },
+        { "name": "Ocean Cookie Crunch LWS", "price": 129 },
+        { "name": "Red Velvet LWS", "price": 129 },
+        { "name": "Black & White Delight LWS", "price": 129 },
+        { "name": "Chocolate Overload LWS", "price": 129, "hasSpread": true },
+        { "name": "Triple Treat Choco LWS", "price": 129 },
+        { "name": "Hazelnut Heaven Nutella LWS", "price": 139 },
+        { "name": "Kit Kat Choco LWS", "price": 149, "hasSpread": true },
+        { "name": "Biscoff Royal LWS", "price": 149 },
+        { "name": "Walnut Wonder Waffle LWS", "price": 149, "hasSpread": true },
+        { "name": "Brownie Bliss with Almonds LWS", "price": 159, "hasSpread": true }
+      ]
+    },
+    "Mini Pancakes (8 Pcs)": {
+      "isWaffle": false,
+      "items": [
+        { "name": "Honey Butter Mini Pancake", "price": 79 },
+        { "name": "Buttery Maple Bliss Mini Pancake", "price": 89 },
+        { "name": "Strawberry Cream Cheese Mini Pancake", "price": 99 },
+        { "name": "Blueberry Cream Cheese Mini Pancake", "price": 99 },
+        { "name": "Belgian Chocolate Mini Pancake", "price": 109, "hasSpread": true },
+        { "name": "Coffee Mocha Crisps Mini Pancake", "price": 109 },
+        { "name": "Hazelnut Heaven Nutella Mini Pancake", "price": 129 },
+        { "name": "Red and White Choco Mini Pancake", "price": 129 },
+        { "name": "Ocean Cookie Crunch Mini Pancake", "price": 129 },
+        { "name": "Red Velvet Mini Pancake", "price": 129 },
+        { "name": "Black & White Delight Mini Pancake", "price": 129 },
+        { "name": "Chocolate Overload Mini Pancake", "price": 129, "hasSpread": true },
+        { "name": "Triple Treat Choco Mini Pancake", "price": 129 },
+        { "name": "Kit Kat Choco Mini Pancake", "price": 149, "hasSpread": true },
+        { "name": "Biscoff Royal Mini Pancake", "price": 149 },
+        { "name": "Walnut Wonder Mini Pancake", "price": 149, "hasSpread": true },
+        { "name": "Brownie Bliss with Almonds Mini Pancake", "price": 159, "hasSpread": true }
+      ]
+    },
+    "Waffle Cakes": {
+      "isWaffle": false,
+      "items": [
+        { "name": "Death by Chocolate Cake (Single Layer)", "price": 299 },
+        { "name": "Death by Chocolate Cake (Double Layer)", "price": 499 },
+        { "name": "Creamy Crunchy Cookie Cake (Single Layer)", "price": 299 },
+        { "name": "Creamy Crunchy Cookie Cake (Double Layer)", "price": 499 },
+        { "name": "Red Velvet Fantasy Cake (Single Layer)", "price": 299 },
+        { "name": "Red Velvet Fantasy Cake (Double Layer)", "price": 499 }
+      ]
+    },
+    "Waffle Ice Bites": {
+      "isWaffle": false,
+      "items": [
+        { "name": "Classic Vanilla Choco Ice Bite", "price": 169 },
+        { "name": "Royal Biscoff Ice Bite", "price": 189 },
+        { "name": "KitKat Ice Bite", "price": 189 },
+        { "name": "Royal Rocky Roads Ice Bite", "price": 189 }
+      ]
+    },
+    "Chill Thrill Shakes & Hot Drinks": {
+      "isWaffle": false,
+      "items": [
+        { "name": "Hot Coffee", "price": 59 },
+        { "name": "Cold Coffee", "price": 95 },
+        { "name": "Hot Chocolate", "price": 99 },
+        { "name": "Hazelnut Dream (Nutella) Shake", "price": 149 },
+        { "name": "Blue Bliss (Cream n Cookies) Shake", "price": 149 },
+        { "name": "Belgian Cocoa Crush Shake", "price": 149 },
+        { "name": "Coffee Mocha Madness Shake", "price": 149 },
+        { "name": "Velvet Indulgence (Red Velvet) Shake", "price": 179 },
+        { "name": "Oreo Shake", "price": 179 },
+        { "name": "Kit Kat Crunch Shake", "price": 179 },
+        { "name": "Ferrero Fantasy Shake", "price": 179 },
+        { "name": "Biscoff Bliss Shake", "price": 179 },
+        { "name": "Royal Brownie Bliss Shake", "price": 179 }
+      ]
+    },
+    "Royal Brownie Bowls": {
+      "isWaffle": false,
+      "items": [
+        { "name": "Nutty Royal Bowl", "price": 159 },
+        { "name": "Oreo Dream Bowl", "price": 159 },
+        { "name": "KitKat Crunch Bowl", "price": 179 },
+        { "name": "Royal Gems Bowl", "price": 179 },
+        { "name": "The Biscoff Royal Bowl", "price": 199 },
+        { "name": "Royal Kunafa Bowl", "price": 199 },
+        { "name": "Royal Ferrero Rocher Bowl", "price": 229 }
+      ]
+    },
+    "Brownie Sundaes": {
+      "isWaffle": false,
+      "items": [
+        { "name": "Classic Choco Brownie Sundae", "price": 149 },
+        { "name": "Nutty Brownie Sundae", "price": 169 },
+        { "name": "Triple Choco Brownie Sundae", "price": 179 }
+      ]
+    },
+    "Combos & Celebration Boxes": {
+      "isWaffle": false,
+      "items": [
+        { "name": "Mini Royal Treat Combo", "price": 149 },
+        { "name": "Kunafa Royal Combo", "price": 299 },
+        { "name": "Biscoff Lover Combo", "price": 349 },
+        { "name": "Castle Celebration Box", "price": 499 },
+        { "name": "Sugar Rush for Two Combo", "price": 549 }
+      ]
+    }
+  }
+}
