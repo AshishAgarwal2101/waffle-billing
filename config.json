@@ -1,15 +1,15 @@
 {
   "shop_details": {
-    "name": "WAFFLE CASTLE",
-    "address_line_1": "No. 23, Parbati Shp Ar, GT Rd",
-    "address_line_2": "Asansol, West Bengal - 713301",
+    "name": "Vasudeva Confectioners",
+    "address_line_1": "",
+    "address_line_2": "Asansol",
     "phone": "+91 8250307306",
-    "fssai_number": "5834085",
+    "fssai_number": "",
     "paper_width_mm": 80
   },
   "packaging_prices": {
-    "doubleWaffleBox": 20,
-    "singleWaffleBox": 10,
+    "doubleWaffleBox": 12,
+    "singleWaffleBox": 8,
     "carryBag": 10
   },
   "menu": {

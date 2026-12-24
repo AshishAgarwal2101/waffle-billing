@@ -77,12 +77,16 @@
         font-weight: 700 !important;
         color: #000 !important;
       }
+      #thermalReceipt .r-bold,
+      #thermalReceipt .r-title,
+      #thermalReceipt .r-total {
+        font-weight: 900 !important;
+      }
       .r-center { text-align: center; }
-      .r-bold { font-weight: 900 !important; }
-      .r-title { font-size: 16px; font-weight: 900 !important; margin-bottom: 2px; }
+      .r-title { font-size: 16px; margin-bottom: 2px; }
       .r-divider { border-top: 2px dashed #000; margin: 6px 0; }
       .r-row { display: flex; justify-content: space-between; gap: 6px; }
-      .r-total { font-size: 15px; font-weight: 900 !important; }
+      .r-total { font-size: 15px; }
       .page-break { page-break-after: always; break-after: page; margin: 10px 0; border-top: 2px dotted #000; }
     }
   </style>
@@ -91,7 +95,10 @@
 
   <!-- ORDER FORM VIEW -->
   <div class="card" id="orderFormView">
-    <h2 id="appHeading">Waffle Castle — Quick Billing</h2>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h2 id="appHeading" style="margin:0;">Waffle Castle — Quick Billing</h2>
+      <a href="/admin" style="font-size:13px; font-weight:700; color:#1d4e89; text-decoration:none; background:#eef2f6; padding:6px 10px; border-radius:6px;">⚙ Admin</a>
+    </div>
 
     <div class="mode-bar">
       <button class="mode-btn active-local" id="btnModeLocal" onclick="setBillingMode('local')">🧾 Local Cash Memo</button>
@@ -227,6 +234,13 @@
         PACKAGING_PRICES = cfg.packaging_prices;
         MENU_DATA = cfg.menu;
 
+        // Sort items alphabetically within each category
+        Object.values(MENU_DATA).forEach(category => {
+          category.items.sort((a, b) =>
+            a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+          );
+        });
+
         document.getElementById("appHeading").innerText = `${SHOP_CONFIG.name} — Quick Billing`;
         const printWidth = SHOP_CONFIG.paper_width_mm === 58 ? "52mm" : "72mm";
         document.getElementById("thermalReceipt").style.width = printWidth;
@@ -248,7 +262,7 @@
       const cat = document.getElementById("categorySelect").value;
       const prodSelect = document.getElementById("productSelect");
       prodSelect.innerHTML = MENU_DATA[cat].items
-        .map((item, idx) => `<option value="${idx}">${item.name} — ₹${item.price}</option>`)
+        .map((item, idx) => `<option value="${idx}">${idx + 1}. ${item.name} — ₹${item.price}</option>`)
         .join("");
       toggleSpreadDropdown();
     }
@@ -416,8 +430,8 @@
           <div class="r-title">${SHOP_CONFIG.name}</div>
           <div>${SHOP_CONFIG.address_line_1}</div>
           <div>${SHOP_CONFIG.address_line_2}</div>
-          <div>Ph: ${SHOP_CONFIG.phone}</div>
-          <div>FSSAI Reg: ${SHOP_CONFIG.fssai_number}</div>
+          <!-- <div>Ph: ${SHOP_CONFIG.phone}</div> -->
+          <!-- <div>FSSAI Reg: ${SHOP_CONFIG.fssai_number}</div> -->
         </div>
         <div class="r-divider"></div>
         <div class="r-center r-bold">CASH MEMO — CUSTOMER COPY</div>
@@ -439,7 +453,7 @@
           <span>${data.payment_mode}</span>
         </div>
         <div class="r-divider"></div>
-        <div class="r-center">Thank you! Visit again.</div>
+        <div class="r-center">Thank you! Visit again. <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" style="display:inline-block; vertical-align:-2px; margin-left:2px;"><circle cx="12" cy="12" r="10"/><circle cx="9" cy="9.5" r="1.5" fill="#000" stroke="none"/><circle cx="15" cy="9.5" r="1.5" fill="#000" stroke="none"/><path d="M8 14.5c1.1 1.6 2.5 2.3 4 2.3s2.9-.7 4-2.3"/></svg></div>
 
         <!-- CUT / PAGE BREAK -->
         <div class="page-break"></div>
