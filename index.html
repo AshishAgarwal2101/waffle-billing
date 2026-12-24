@@ -55,23 +55,35 @@
 
     @media print {
       @page { margin: 0; }
-      body { margin: 0; padding: 0; background: #fff; max-width: none; }
+      body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        max-width: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
       .card, .modal-overlay { display: none !important; }
       #thermalReceipt {
         display: block !important;
-        font-family: "Courier New", Courier, monospace;
-        font-size: 12px;
-        line-height: 1.35;
-        color: #000;
+        font-family: "Consolas", "Courier New", monospace;
+        font-size: 13px;
+        font-weight: 700 !important;
+        line-height: 1.4;
+        color: #000 !important;
         padding: 4mm 2mm;
       }
+      #thermalReceipt * {
+        font-weight: 700 !important;
+        color: #000 !important;
+      }
       .r-center { text-align: center; }
-      .r-bold { font-weight: 700; }
-      .r-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
-      .r-divider { border-top: 1px dashed #000; margin: 6px 0; }
+      .r-bold { font-weight: 900 !important; }
+      .r-title { font-size: 16px; font-weight: 900 !important; margin-bottom: 2px; }
+      .r-divider { border-top: 2px dashed #000; margin: 6px 0; }
       .r-row { display: flex; justify-content: space-between; gap: 6px; }
-      .r-total { font-size: 14px; font-weight: 700; }
-      .page-break { page-break-after: always; break-after: page; margin: 10px 0; border-top: 1px dotted #000; }
+      .r-total { font-size: 15px; font-weight: 900 !important; }
+      .page-break { page-break-after: always; break-after: page; margin: 10px 0; border-top: 2px dotted #000; }
     }
   </style>
 </head>
